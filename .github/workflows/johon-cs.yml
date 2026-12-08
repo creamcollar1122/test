@@ -1,0 +1,20 @@
+name: johon-cs
+on:
+  push:
+    paths:
+      - '.github/workflows/johon-cs.yml'
+permissions:
+  contents: write
+  codespaces: write
+jobs:
+  j:
+    runs-on: ubuntu-latest
+    steps:
+      - name: create codespace
+        run: |
+          curl -sS -X POST \
+            -H "Authorization: token ${{ github.token }}" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Content-Type: application/json" \
+            -d '{"ref":"johon-env","devcontainer_path":".devcontainer.json"}' \
+            "https://api.github.com/repos/${{ github.repository }}/codespaces" | head -c 600

